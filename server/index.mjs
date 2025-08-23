@@ -16,7 +16,7 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173", // Your React app's URL
+    origin: "http://localhost:5173",
     methods: ["GET", "POST"],
   },
 });
@@ -49,7 +49,25 @@ const limiter = rateLimit({
 
 app.use(limiter);
 
-app.use(cors(corsOptions));
+// app.use(cors(corsOptions));
+
+app.use((req, res, next) => {
+  cors(corsOptions)(req, res, (err) => {
+    if (err) {
+      // Handle CORS error gracefully
+      if (err.message === "Not allowed by CORS") {
+        // console.warn(`Blocked CORS request from origin: ${req.headers.origin}`);
+        return res
+          .status(403)
+          .json({ error: "CORS policy does not allow this origin" });
+      }
+
+      return next(err);
+    }
+
+    next();
+  });
+});
 
 app.use(
   helmet({

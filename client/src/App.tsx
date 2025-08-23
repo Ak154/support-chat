@@ -1,35 +1,27 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ChatPage from './pages/ChatPage'; // The customer's chat interface
+import AgentDashboard from './pages/AgentDashboard'; // The agent's view
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <BrowserRouter>
+      <Routes>
+        {/*
+          The main route for the customer-facing chat.
+          This will be the default page for your website.
+        */}
+        <Route path="/" element={<ChatPage />} />
 
-export default App
+        {/*
+          A separate, protected route for the agent dashboard.
+          You'd typically add authentication logic here to
+          ensure only agents can access it.
+        */}
+        <Route path="/agent-dashboard" element={<AgentDashboard />} />
+      </Routes>
+    </BrowserRouter>
+  );
+};
+
+export default App;
