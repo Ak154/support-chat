@@ -1,4 +1,4 @@
-import Conversation from '../models/model.conversation.mjs';
+import Conversation from '../models/conversation.mjs';
 
 export const createConversation = async (req, res) => {
   try {

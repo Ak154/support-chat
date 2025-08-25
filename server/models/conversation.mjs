@@ -19,12 +19,12 @@ const messageSchema = new mongoose.Schema({
 const conversationSchema = new mongoose.Schema({
   customerId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'users',
     required: true,
   },
   agentId: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'User',
+    ref: 'users',
     default: null,
   },
   status: {

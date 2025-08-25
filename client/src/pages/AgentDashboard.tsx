@@ -13,6 +13,8 @@ const AgentDashboard: FC = () => {
   const agentId: string = 'agent-xyz-456';
   const socketRef = useRef<Socket | null>(null);
 
+  console.log(waitingQueue)
+
   useEffect(() => {
     socketRef.current = io('http://localhost:5000');
     socketRef.current.emit('join_chat', { userId: agentId, role: 'agent', chatId: 'agent-room' });

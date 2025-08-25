@@ -6,7 +6,7 @@ const ChatPage = () => {
   const [showChat, setShowChat] = useState<boolean>(false);
   const [chatId, setChatId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
-  const userId: string = 'customer-abc-123';
+  const userId: string = '68ac61d7dd6c28a852045588';
 
   const startChat = async () => {
     setLoading(true);
